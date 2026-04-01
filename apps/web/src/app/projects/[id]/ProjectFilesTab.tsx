@@ -3,6 +3,7 @@
 import { useState } from "react";
 import FileUploadZone from "@/components/FileUploadZone";
 import FileList from "@/components/FileList";
+import CsvSchemaMapper from "@/components/CsvSchemaMapper";
 
 type UploadedFile = {
   id: string;
@@ -10,7 +11,13 @@ type UploadedFile = {
   storage_url: string;
   file_type: string;
   size_bytes: number | null;
+  parsed_status?: string;
   created_at: string;
+};
+
+type PendingMapping = {
+  fileId: string;
+  fileName: string;
 };
 
 type Props = {
@@ -29,6 +36,31 @@ export default function ProjectFilesTab({
   const [priorReports, setPriorReports] = useState(initialPriorReports);
   const [csvFiles, setCsvFiles] = useState(initialCsvFiles);
   const [logoFiles, setLogoFiles] = useState(initialLogoFiles);
+  // Queue of CSVs waiting to be mapped (shown one at a time)
+  const [mappingQueue, setMappingQueue] = useState<PendingMapping[]>([]);
+
+  function handleCsvUploaded(f: { id: string; original_name: string; storage_url: string }) {
+    const file = f as UploadedFile;
+    setCsvFiles((prev) => [...prev, file]);
+    setMappingQueue((prev) => [...prev, { fileId: file.id, fileName: file.original_name }]);
+  }
+
+  function dismissMapping() {
+    setMappingQueue((prev) => prev.slice(1));
+  }
+
+  function handleMappingConfirmed() {
+    // Mark the file as parsed in local state
+    const fileId = mappingQueue[0]?.fileId;
+    if (fileId) {
+      setCsvFiles((prev) =>
+        prev.map((f) => (f.id === fileId ? { ...f, parsed_status: "parsed" } : f))
+      );
+    }
+    setMappingQueue((prev) => prev.slice(1));
+  }
+
+  const activePending = mappingQueue[0];
 
   return (
     <div className="space-y-6">
@@ -59,9 +91,26 @@ export default function ProjectFilesTab({
           label="CSV"
           description="Drilling, sampling, or geochemistry data"
           accept=".csv"
-          onUploaded={(f) => setCsvFiles((prev) => [...prev, f as UploadedFile])}
+          onUploaded={handleCsvUploaded}
         />
         <FileList files={csvFiles} />
+
+        {/* Show mapper for the next CSV in queue */}
+        {activePending && (
+          <CsvSchemaMapper
+            projectId={projectId}
+            fileId={activePending.fileId}
+            fileName={activePending.fileName}
+            onConfirmed={handleMappingConfirmed}
+            onDismiss={dismissMapping}
+          />
+        )}
+
+        {mappingQueue.length > 1 && (
+          <p className="text-xs text-gray-400 mt-2">
+            {mappingQueue.length - 1} more CSV{mappingQueue.length - 1 > 1 ? "s" : ""} waiting to be mapped
+          </p>
+        )}
       </div>
 
       <div>

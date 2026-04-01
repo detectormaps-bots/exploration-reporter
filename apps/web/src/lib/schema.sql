@@ -21,6 +21,9 @@ CREATE TABLE IF NOT EXISTS uploaded_files (
   created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+ALTER TABLE uploaded_files ADD COLUMN IF NOT EXISTS schema_json JSONB;
+ALTER TABLE uploaded_files ADD COLUMN IF NOT EXISTS work_summary_json JSONB;
+
 CREATE TABLE IF NOT EXISTS report_jobs (
   id                   TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   project_id           TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
