@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SectionDraft",
+  "type": "object",
+  "required": [
+    "key",
+    "title",
+    "prose",
+    "structured_metrics_used",
+    "evidence_notes",
+    "warnings"
+  ],
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "prose": {
+      "type": "string"
+    },
+    "structured_metrics_used": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "exploration-reporter",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm --filter web lint",
+    "test": "echo \"Add tests\"",
+    "bench": "echo \"Run prompt benchmark set\""
+  }
+}

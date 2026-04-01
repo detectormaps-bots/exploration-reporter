@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CsvWorkSummary",
+  "type": "object",
+  "required": [
+    "project_id",
+    "tenement_id",
+    "reporting_period",
+    "work_summary",
+    "data_quality_flags"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "tenement_id": {
+      "type": "string"
+    },
+    "reporting_period": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date"
+        },
+        "end": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "work_summary": {
+      "type": "object",
+      "properties": {
+        "drilling_metreage_total": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rc_holes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "diamond_holes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "samples_collected": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "soil_lines_km": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "notable_results": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
