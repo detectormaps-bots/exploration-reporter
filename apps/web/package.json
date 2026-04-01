@@ -9,10 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@exploration-reporter/shared-types": "workspace:*",
+    "@neondatabase/serverless": "^1.0.2",
+    "@vercel/blob": "^2.3.2",
     "next": "16.2.2",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "@exploration-reporter/shared-types": "workspace:*"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
